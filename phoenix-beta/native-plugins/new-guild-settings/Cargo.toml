@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-new-guild-settings"
+name = "new-guild-settings"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

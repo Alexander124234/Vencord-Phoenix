@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-dearrow"
+name = "dearrow"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

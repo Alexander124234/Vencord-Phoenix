@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-no-blocked-messages"
+name = "no-blocked-messages"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

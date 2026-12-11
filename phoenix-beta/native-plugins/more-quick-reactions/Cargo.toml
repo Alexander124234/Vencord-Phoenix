@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-more-quick-reactions"
+name = "more-quick-reactions"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

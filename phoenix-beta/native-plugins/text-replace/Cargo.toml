@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-text-replace"
+name = "text-replace"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

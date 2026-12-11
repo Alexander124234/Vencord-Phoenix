@@ -1,5 +1,5 @@
 [package]
-name = "vencord-phoenix-disable-call-idle"
+name = "disable-call-idle"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

@@ -1,29 +1,35 @@
 # Native Phoenix plugin ports
 
-This workspace contains **33 Phoenix-native plugin modules** corresponding to Vencord plugins in the parent repository. They are built against the Sunbird Phoenix plugin SDK, pinned to commit `845094a992bf85e1c770d7ac5abdb2f1b6c977e2`.
+This workspace contains **33 native Phoenix plugin packages** matching features in Vencord. They target the Sunbird Phoenix plugin SDK, pinned to commit `845094a992bf85e1c770d7ac5abdb2f1b6c977e2`.
 
-These are native Phoenix ports, not the original Vencord Electron/Webpack plugin bundles. Each package builds as an independent WebAssembly component that the Sunbird host can load.
+They are native Phoenix ports, not the original Vencord Electron/Webpack bundles. Each Rust plugin is compiled to a core Wasm module and then wrapped as a component using Sunbird's `plugin-pack` tool. The resulting `.wasm` components are suitable for a Phoenix host compatible with this SDK revision.
 
 ## Build on Windows
 
-Install a current stable Rust toolchain and add the target:
+Prerequisites: Git, Rustup/Cargo, and Binaryen's `wasm-opt` on PATH. Run PowerShell from this directory or any other location:
 
 ```powershell
-rustup target add wasm32-wasip2
-cargo fmt --manifest-path phoenix-beta/native-plugins/Cargo.toml --all -- --check
-cargo build --manifest-path phoenix-beta/native-plugins/Cargo.toml --workspace --target wasm32-wasip2 --release
+.\build.ps1
 ```
 
-The components are written to:
+The script obtains the exact pinned Sunbird revision into `%LOCALAPPDATA%\VencordPhoenix\sunbird-845094a`, builds the 33 plugin crates with the workspace's pinned nightly toolchain, then packages the installable components into `dist\`.
 
-```text
-phoenix-beta/native-plugins/target/wasm32-wasip2/release/
+The workspace uses the upstream `wasm32-unknown-unknown` target, Rust nightly, and `rust-src` build-std setup. It is not a `wasm32-wasip2` workspace.
+
+## Build manually
+
+The exact packaging flow used in CI is:
+
+```powershell
+cargo run --release --manifest-path <SUNBIRD_CHECKOUT>\Cargo.toml -p plugin-pack -- <plugin-folder-1> <plugin-folder-2> ... --out <output-folder>
 ```
+
+Use the Sunbird checkout at the pinned revision above. The packer invokes Cargo in this workspace (which selects the pinned plugin toolchain) and then runs `wasm-opt` and the WebAssembly component encoder.
 
 ## Install
 
-These components require a Phoenix plugin host compatible with the pinned Sunbird SDK. In Sunbird, use Settings → Sunbird → install a plugin from a file, and select the generated `.wasm` component. The standalone QuickJS CLI in `phoenix-beta/crates/runtime` does **not** load these WASM components yet.
+In a compatible Sunbird host, open Settings → Sunbird → install plugin from file and select a generated `.wasm` component in `dist\`. The native plugin artifacts are **not** loaded by the separate QuickJS CLI prototype in `phoenix-beta/crates/runtime`.
 
 ## Port coverage
 
-See [PORTING_STATUS.md](../PORTING_STATUS.md) and [catalog.json](../catalog.json). The catalog records every Vencord user-plugin directory. Vencord's `_api` and `_core` infrastructure is not counted as user plugins. A native counterpart does not mean every option or UI detail is identical; verify each plugin inside the Phoenix host before treating it as feature-complete.
+See [PORTING_STATUS.md](../PORTING_STATUS.md) and [catalog.json](../catalog.json). The catalog records all 168 Vencord user-plugin folders. A native counterpart does not guarantee every setting and UI detail is identical; test each feature inside Phoenix before considering it complete.

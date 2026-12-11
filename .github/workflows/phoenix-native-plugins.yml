@@ -12,18 +12,39 @@ on:
             - ".github/workflows/phoenix-native-plugins.yml"
     workflow_dispatch:
 
+permissions:
+    contents: read
+
 jobs:
     build:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
             - uses: dtolnay/rust-toolchain@stable
+            - name: Install Binaryen
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y binaryen
+            - name: Check Rust formatting
+              working-directory: phoenix-beta/native-plugins
+              run: cargo fmt --all -- --check
+            - name: Fetch pinned Phoenix component packer
+              env:
+                  SUNBIRD_REV: 845094a992bf85e1c770d7ac5abdb2f1b6c977e2
+                  SUNBIRD_DIR: ${{ runner.temp }}/sunbird
+              run: |
+                  git clone --filter=blob:none --no-checkout https://github.com/sunbird-tools/sunbird.git "$SUNBIRD_DIR"
+                  git -C "$SUNBIRD_DIR" fetch --depth 1 origin "$SUNBIRD_REV"
+                  git -C "$SUNBIRD_DIR" checkout --detach "$SUNBIRD_REV"
+            - name: Build and package Phoenix components
+              env:
+                  SUNBIRD_DIR: ${{ runner.temp }}/sunbird
+              run: |
+                  mapfile -t PLUGINS < <(find "$GITHUB_WORKSPACE/phoenix-beta/native-plugins" -mindepth 2 -maxdepth 2 -name Cargo.toml -printf '%h\n' | sort)
+                  test "${#PLUGINS[@]}" -eq 33
+                  cargo run --quiet --release --manifest-path "$SUNBIRD_DIR/Cargo.toml" -p plugin-pack -- "${PLUGINS[@]}" --out "$GITHUB_WORKSPACE/phoenix-beta/native-plugins/dist"
+            - uses: actions/upload-artifact@v4
               with:
-                  targets: wasm32-wasip2
-            - uses: Swatinem/rust-cache@v2
-              with:
-                  workspaces: phoenix-beta/native-plugins -> phoenix-beta/native-plugins/target
-            - name: Check formatting
-              run: cargo fmt --manifest-path phoenix-beta/native-plugins/Cargo.toml --all -- --check
-            - name: Build all Phoenix plugin components
-              run: cargo build --manifest-path phoenix-beta/native-plugins/Cargo.toml --workspace --target wasm32-wasip2 --release
+                  name: vencord-phoenix-native-plugins
+                  path: phoenix-beta/native-plugins/dist/*.wasm
+                  if-no-files-found: error
