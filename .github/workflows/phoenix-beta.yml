@@ -1,36 +1,36 @@
 name: Phoenix beta runtime
 
 on:
-  push:
-    paths:
-      - "phoenix-beta/**"
-      - ".github/workflows/phoenix-beta.yml"
-  pull_request:
-    paths:
-      - "phoenix-beta/**"
-      - ".github/workflows/phoenix-beta.yml"
-  workflow_dispatch:
+    push:
+        paths:
+            - "phoenix-beta/**"
+            - ".github/workflows/phoenix-beta.yml"
+    pull_request:
+        paths:
+            - "phoenix-beta/**"
+            - ".github/workflows/phoenix-beta.yml"
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  rust:
-    name: Rust runtime checks
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: phoenix-beta -> phoenix-beta/target
-      - name: Check formatting
-        run: cargo fmt --manifest-path phoenix-beta/Cargo.toml --all -- --check
-      - name: Run tests
-        run: cargo test --manifest-path phoenix-beta/Cargo.toml --workspace
-      - name: Run Clippy
-        run: cargo clippy --manifest-path phoenix-beta/Cargo.toml --workspace --all-targets -- -D warnings
-      - name: Run sample plugin
-        run: cargo run --manifest-path phoenix-beta/Cargo.toml -- phoenix-beta/plugins/hello-world.js
+    rust:
+        name: Rust runtime checks
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: rustfmt, clippy
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: phoenix-beta -> phoenix-beta/target
+            - name: Check formatting
+              run: cargo fmt --manifest-path phoenix-beta/Cargo.toml --all -- --check
+            - name: Run tests
+              run: cargo test --manifest-path phoenix-beta/Cargo.toml --workspace
+            - name: Run Clippy
+              run: cargo clippy --manifest-path phoenix-beta/Cargo.toml --workspace --all-targets -- -D warnings
+            - name: Run sample plugin
+              run: cargo run --manifest-path phoenix-beta/Cargo.toml -- phoenix-beta/plugins/hello-world.js
