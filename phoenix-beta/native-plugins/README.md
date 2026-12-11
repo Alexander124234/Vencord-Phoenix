@@ -6,13 +6,13 @@ They are native Phoenix ports, not the original Vencord Electron/Webpack bundles
 
 ## Build on Windows
 
-Prerequisites: Git, Rustup/Cargo, and Binaryen's `wasm-opt` on PATH. Run PowerShell from this directory or any other location:
+Prerequisites: Git, Rustup/Cargo, and a working internet connection. Run PowerShell from this directory or any other location:
 
 ```powershell
 .\build.ps1
 ```
 
-The script obtains the exact pinned Sunbird revision into `%LOCALAPPDATA%\VencordPhoenix\sunbird-845094a`, builds the 33 plugin crates with the workspace's pinned nightly toolchain, then packages the installable components into `dist\`.
+The script automatically downloads and verifies the official Binaryen `134.a` Windows release if no existing `wasm-opt` supports the required `--enable-bulk-memory-opt` option. It then obtains the exact pinned Sunbird revision into `%LOCALAPPDATA%\VencordPhoenix\sunbird-845094a`, builds the 33 plugin crates with the workspace's pinned nightly toolchain, and packages the components into `dist\`.
 
 The workspace uses the upstream `wasm32-unknown-unknown` target, Rust nightly, and `rust-src` build-std setup. It is not a `wasm32-wasip2` workspace.
 
@@ -21,6 +21,7 @@ The workspace uses the upstream `wasm32-unknown-unknown` target, Rust nightly, a
 The exact packaging flow used in CI is:
 
 ```powershell
+$env:WASM_OPT = "<path to Binaryen 134.a>\bin\wasm-opt.exe"
 cargo run --release --manifest-path <SUNBIRD_CHECKOUT>\Cargo.toml -p plugin-pack -- <plugin-folder-1> <plugin-folder-2> ... --out <output-folder>
 ```
 
@@ -32,4 +33,4 @@ In a compatible Sunbird host, open Settings → Sunbird → install plugin from 
 
 ## Port coverage
 
-See [PORTING_STATUS.md](../PORTING_STATUS.md) and [catalog.json](../catalog.json). The catalog records all 168 Vencord user-plugin folders. A native counterpart does not guarantee every setting and UI detail is identical; test each feature inside Phoenix before considering it complete.
+See [PORTING_STATUS.md](../PORTING_STATUS.md) and [catalog.json](../catalog.json). The catalog records all 168 Vencord user-plugin folders. A matching native package is an initial Phoenix feature port; it does not guarantee every Vencord setting and UI detail is identical. Test each feature inside Phoenix before considering it complete.

@@ -23,10 +23,25 @@ jobs:
             - uses: dtolnay/rust-toolchain@stable
             - name: Install pinned native plugin toolchain
               run: rustup toolchain install nightly-2026-11-20 --component rust-src --target wasm32-unknown-unknown
-            - name: Install Binaryen
+            - name: Install pinned Binaryen
+              shell: bash
               run: |
-                  sudo apt-get update
-                  sudo apt-get install -y binaryen
+                  set -euo pipefail
+                  version="134.a"
+                  asset="binaryen-version_${version}-x86_64-linux.tar.gz"
+                  base="https://github.com/WebAssembly/binaryen/releases/download/version_${version}"
+                  archive="$RUNNER_TEMP/$asset"
+                  curl --fail --location --retry 3 "$base/$asset" --output "$archive"
+                  curl --fail --location --retry 3 "$base/$asset.sha256" --output "$archive.sha256"
+                  expected="$(awk '{print $1}' "$archive.sha256")"
+                  echo "$expected  $archive" | sha256sum --check
+                  mkdir -p "$RUNNER_TEMP/binaryen"
+                  tar -xzf "$archive" -C "$RUNNER_TEMP/binaryen"
+                  wasm_opt="$(find "$RUNNER_TEMP/binaryen" -type f -name wasm-opt -print -quit)"
+                  test -n "$wasm_opt"
+                  "$wasm_opt" --version
+                  "$wasm_opt" --help | grep -q -- '--enable-bulk-memory-opt'
+                  echo "WASM_OPT=$wasm_opt" >> "$GITHUB_ENV"
             - name: Fetch pinned Phoenix component packer
               env:
                   SUNBIRD_REV: 845094a992bf85e1c770d7ac5abdb2f1b6c977e2
