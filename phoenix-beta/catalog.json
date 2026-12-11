@@ -1,0 +1,1030 @@
+{
+    "schemaVersion": 1,
+    "source": {
+        "repository": "Alexander124234/Vencord-Phoenix",
+        "ref": "main",
+        "pluginDirectories": 168
+    },
+    "phoenix": {
+        "host": "Sunbird plugin runtime",
+        "sdkRepository": "https://github.com/sunbird-tools/sunbird",
+        "sdkRevision": "845094a992bf85e1c770d7ac5abdb2f1b6c977e2",
+        "sdkLicense": "EUPL-1.2"
+    },
+    "totals": {
+        "vencordPlugins": 168,
+        "portedNative": 33,
+        "upstreamPortNotVendored": 1,
+        "notYetPorted": 134
+    },
+    "plugins": [
+        {
+            "id": "accountPanelServerProfile",
+            "sourceDirectory": "src/plugins/accountPanelServerProfile",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "addAttachments",
+            "sourceDirectory": "src/plugins/addAttachments",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "alwaysAnimate",
+            "sourceDirectory": "src/plugins/alwaysAnimate",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "alwaysExpandRoles",
+            "sourceDirectory": "src/plugins/alwaysExpandRoles",
+            "phoenixPlugin": "always-expand-roles",
+            "status": "ported-native"
+        },
+        {
+            "id": "alwaysTrust",
+            "sourceDirectory": "src/plugins/alwaysTrust",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "anonymiseFileNames",
+            "sourceDirectory": "src/plugins/anonymiseFileNames",
+            "phoenixPlugin": "anonymise-file-names",
+            "status": "ported-native"
+        },
+        {
+            "id": "arRPC.web",
+            "sourceDirectory": "src/plugins/arRPC.web",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "autoDndWhilePlaying.discordDesktop",
+            "sourceDirectory": "src/plugins/autoDndWhilePlaying.discordDesktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterFolders",
+            "sourceDirectory": "src/plugins/betterFolders",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterGifAltText",
+            "sourceDirectory": "src/plugins/betterGifAltText",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterGifPicker",
+            "sourceDirectory": "src/plugins/betterGifPicker",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterRoleContext",
+            "sourceDirectory": "src/plugins/betterRoleContext",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterRoleDot",
+            "sourceDirectory": "src/plugins/betterRoleDot",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterSearch",
+            "sourceDirectory": "src/plugins/betterSearch",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterSessions",
+            "sourceDirectory": "src/plugins/betterSessions",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterSettings",
+            "sourceDirectory": "src/plugins/betterSettings",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterUploadButton",
+            "sourceDirectory": "src/plugins/betterUploadButton",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "betterYoutubeEmbeds.desktop",
+            "sourceDirectory": "src/plugins/betterYoutubeEmbeds.desktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "biggerStreamPreview",
+            "sourceDirectory": "src/plugins/biggerStreamPreview",
+            "phoenixPlugin": "bigger-stream-preview",
+            "status": "ported-native"
+        },
+        {
+            "id": "blurNsfw",
+            "sourceDirectory": "src/plugins/blurNsfw",
+            "phoenixPlugin": "blur-nsfw",
+            "status": "ported-native"
+        },
+        {
+            "id": "callTimer",
+            "sourceDirectory": "src/plugins/callTimer",
+            "phoenixPlugin": "call-timer",
+            "status": "ported-native"
+        },
+        {
+            "id": "characterCounter",
+            "sourceDirectory": "src/plugins/characterCounter",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "clearURLs",
+            "sourceDirectory": "src/plugins/clearURLs",
+            "phoenixPlugin": "clear-urls",
+            "status": "ported-native"
+        },
+        {
+            "id": "clientTheme",
+            "sourceDirectory": "src/plugins/clientTheme",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "colorSighted",
+            "sourceDirectory": "src/plugins/colorSighted",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "consoleJanitor",
+            "sourceDirectory": "src/plugins/consoleJanitor",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "consoleShortcuts",
+            "sourceDirectory": "src/plugins/consoleShortcuts",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "copyEmojiMarkdown",
+            "sourceDirectory": "src/plugins/copyEmojiMarkdown",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "copyFileContents",
+            "sourceDirectory": "src/plugins/copyFileContents",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "copyUserURLs",
+            "sourceDirectory": "src/plugins/copyUserURLs",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "crashHandler",
+            "sourceDirectory": "src/plugins/crashHandler",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "customCommands",
+            "sourceDirectory": "src/plugins/customCommands",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "customIdle",
+            "sourceDirectory": "src/plugins/customIdle",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "customRPC",
+            "sourceDirectory": "src/plugins/customRPC",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "dearrow",
+            "sourceDirectory": "src/plugins/dearrow",
+            "phoenixPlugin": "dearrow",
+            "status": "ported-native"
+        },
+        {
+            "id": "decor",
+            "sourceDirectory": "src/plugins/decor",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "devCompanion.dev",
+            "sourceDirectory": "src/plugins/devCompanion.dev",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "directFileDownload.desktop",
+            "sourceDirectory": "src/plugins/directFileDownload.desktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "disableCallIdle",
+            "sourceDirectory": "src/plugins/disableCallIdle",
+            "phoenixPlugin": "disable-call-idle",
+            "status": "ported-native"
+        },
+        {
+            "id": "dontRoundMyTimestamps",
+            "sourceDirectory": "src/plugins/dontRoundMyTimestamps",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "editUsers",
+            "sourceDirectory": "src/plugins/editUsers",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "experiments",
+            "sourceDirectory": "src/plugins/experiments",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "expressionManager",
+            "sourceDirectory": "src/plugins/expressionManager",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "f8break",
+            "sourceDirectory": "src/plugins/f8break",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fakeNitro",
+            "sourceDirectory": "src/plugins/fakeNitro",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fakeProfileThemes",
+            "sourceDirectory": "src/plugins/fakeProfileThemes",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "favEmojiFirst",
+            "sourceDirectory": "src/plugins/favEmojiFirst",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fixCodeblockGap",
+            "sourceDirectory": "src/plugins/fixCodeblockGap",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fixImagesQuality",
+            "sourceDirectory": "src/plugins/fixImagesQuality",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fixSpotifyEmbeds.desktop",
+            "sourceDirectory": "src/plugins/fixSpotifyEmbeds.desktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "forceOwnerCrown",
+            "sourceDirectory": "src/plugins/forceOwnerCrown",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "friendInvites",
+            "sourceDirectory": "src/plugins/friendInvites",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "fullSearchContext",
+            "sourceDirectory": "src/plugins/fullSearchContext",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "gameActivityToggle",
+            "sourceDirectory": "src/plugins/gameActivityToggle",
+            "phoenixPlugin": "game-activity-toggle",
+            "status": "ported-native"
+        },
+        {
+            "id": "gifPaste",
+            "sourceDirectory": "src/plugins/gifPaste",
+            "phoenixPlugin": "gif-paste",
+            "status": "ported-native"
+        },
+        {
+            "id": "gifProviderSwitcher",
+            "sourceDirectory": "src/plugins/gifProviderSwitcher",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "greetStickerPicker",
+            "sourceDirectory": "src/plugins/greetStickerPicker",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "hideAttachments",
+            "sourceDirectory": "src/plugins/hideAttachments",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "iLoveSpam",
+            "sourceDirectory": "src/plugins/iLoveSpam",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "ignoreActivities",
+            "sourceDirectory": "src/plugins/ignoreActivities",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "imageFilename",
+            "sourceDirectory": "src/plugins/imageFilename",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "imageLink",
+            "sourceDirectory": "src/plugins/imageLink",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "imageZoom",
+            "sourceDirectory": "src/plugins/imageZoom",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "implicitRelationships",
+            "sourceDirectory": "src/plugins/implicitRelationships",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "ircColors",
+            "sourceDirectory": "src/plugins/ircColors",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "jumpToTop",
+            "sourceDirectory": "src/plugins/jumpToTop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "keepCurrentChannel",
+            "sourceDirectory": "src/plugins/keepCurrentChannel",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "loadingQuotes",
+            "sourceDirectory": "src/plugins/loadingQuotes",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "memberCount",
+            "sourceDirectory": "src/plugins/memberCount",
+            "phoenixPlugin": "member-count",
+            "status": "ported-native"
+        },
+        {
+            "id": "mentionAvatars",
+            "sourceDirectory": "src/plugins/mentionAvatars",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "messageClickActions",
+            "sourceDirectory": "src/plugins/messageClickActions",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "messageLatency",
+            "sourceDirectory": "src/plugins/messageLatency",
+            "phoenixPlugin": "message-latency",
+            "status": "ported-native"
+        },
+        {
+            "id": "messageLinkEmbeds",
+            "sourceDirectory": "src/plugins/messageLinkEmbeds",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "messageLogger",
+            "sourceDirectory": "src/plugins/messageLogger",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "moreQuickReactions",
+            "sourceDirectory": "src/plugins/moreQuickReactions",
+            "phoenixPlugin": "more-quick-reactions",
+            "status": "ported-native"
+        },
+        {
+            "id": "musicRichPresence",
+            "sourceDirectory": "src/plugins/musicRichPresence",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "mutedServersActivityBadge",
+            "sourceDirectory": "src/plugins/mutedServersActivityBadge",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "mutualGroupDMs",
+            "sourceDirectory": "src/plugins/mutualGroupDMs",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "newGuildSettings",
+            "sourceDirectory": "src/plugins/newGuildSettings",
+            "phoenixPlugin": "new-guild-settings",
+            "status": "ported-native"
+        },
+        {
+            "id": "noBlockedMessages",
+            "sourceDirectory": "src/plugins/noBlockedMessages",
+            "phoenixPlugin": "no-blocked-messages",
+            "status": "ported-native"
+        },
+        {
+            "id": "noDeepLinks.web",
+            "sourceDirectory": "src/plugins/noDeepLinks.web",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noDevtoolsWarning",
+            "sourceDirectory": "src/plugins/noDevtoolsWarning",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noF1",
+            "sourceDirectory": "src/plugins/noF1",
+            "phoenixPlugin": "no-f1",
+            "status": "ported-native"
+        },
+        {
+            "id": "noMaskedUrlPaste",
+            "sourceDirectory": "src/plugins/noMaskedUrlPaste",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noMiddleClickPaste",
+            "sourceDirectory": "src/plugins/noMiddleClickPaste",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noMosaic",
+            "sourceDirectory": "src/plugins/noMosaic",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noOnboardingDelay",
+            "sourceDirectory": "src/plugins/noOnboardingDelay",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noPendingCount",
+            "sourceDirectory": "src/plugins/noPendingCount",
+            "phoenixPlugin": "no-pending-count",
+            "status": "ported-native"
+        },
+        {
+            "id": "noProfileThemes",
+            "sourceDirectory": "src/plugins/noProfileThemes",
+            "phoenixPlugin": "no-profile-themes",
+            "status": "ported-native"
+        },
+        {
+            "id": "noReplyMention",
+            "sourceDirectory": "src/plugins/noReplyMention",
+            "phoenixPlugin": "no-reply-mention",
+            "status": "ported-native"
+        },
+        {
+            "id": "noServerEmojis",
+            "sourceDirectory": "src/plugins/noServerEmojis",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noSystemBadge.discordDesktop",
+            "sourceDirectory": "src/plugins/noSystemBadge.discordDesktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noTypingAnimation",
+            "sourceDirectory": "src/plugins/noTypingAnimation",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "noUnblockToJump",
+            "sourceDirectory": "src/plugins/noUnblockToJump",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "notificationVolume",
+            "sourceDirectory": "src/plugins/notificationVolume",
+            "phoenixPlugin": "notification-volume",
+            "status": "ported-native"
+        },
+        {
+            "id": "onePingPerDM",
+            "sourceDirectory": "src/plugins/onePingPerDM",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "oneko",
+            "sourceDirectory": "src/plugins/oneko",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "openInApp",
+            "sourceDirectory": "src/plugins/openInApp",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "overrideForumDefaults",
+            "sourceDirectory": "src/plugins/overrideForumDefaults",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "pauseInvitesForever",
+            "sourceDirectory": "src/plugins/pauseInvitesForever",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "permissionFreeWill",
+            "sourceDirectory": "src/plugins/permissionFreeWill",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "permissionsViewer",
+            "sourceDirectory": "src/plugins/permissionsViewer",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "petpet",
+            "sourceDirectory": "src/plugins/petpet",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "pictureInPicture",
+            "sourceDirectory": "src/plugins/pictureInPicture",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "pinDms",
+            "sourceDirectory": "src/plugins/pinDms",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "plainFolderIcon",
+            "sourceDirectory": "src/plugins/plainFolderIcon",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "platformIndicators",
+            "sourceDirectory": "src/plugins/platformIndicators",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "previewMessage",
+            "sourceDirectory": "src/plugins/previewMessage",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "quickMention",
+            "sourceDirectory": "src/plugins/quickMention",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "quickReply",
+            "sourceDirectory": "src/plugins/quickReply",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "reactErrorDecoder",
+            "sourceDirectory": "src/plugins/reactErrorDecoder",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "readAllNotificationsButton",
+            "sourceDirectory": "src/plugins/readAllNotificationsButton",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "relationshipNotifier",
+            "sourceDirectory": "src/plugins/relationshipNotifier",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "replaceGoogleSearch",
+            "sourceDirectory": "src/plugins/replaceGoogleSearch",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "replyTimestamp",
+            "sourceDirectory": "src/plugins/replyTimestamp",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "revealAllSpoilers",
+            "sourceDirectory": "src/plugins/revealAllSpoilers",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "reverseImageSearch",
+            "sourceDirectory": "src/plugins/reverseImageSearch",
+            "phoenixPlugin": "reverse-image-search",
+            "status": "ported-native"
+        },
+        {
+            "id": "reviewDB",
+            "sourceDirectory": "src/plugins/reviewDB",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "roleColorEverywhere",
+            "sourceDirectory": "src/plugins/roleColorEverywhere",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "secretRingTone",
+            "sourceDirectory": "src/plugins/secretRingTone",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "sendTimestamps",
+            "sourceDirectory": "src/plugins/sendTimestamps",
+            "phoenixPlugin": "send-timestamps",
+            "status": "ported-native"
+        },
+        {
+            "id": "serverInfo",
+            "sourceDirectory": "src/plugins/serverInfo",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "serverListIndicators",
+            "sourceDirectory": "src/plugins/serverListIndicators",
+            "phoenixPlugin": "server-list-indicators",
+            "status": "ported-native"
+        },
+        {
+            "id": "shikiCodeblocks.desktop",
+            "sourceDirectory": "src/plugins/shikiCodeblocks.desktop",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "showAllMessageButtons",
+            "sourceDirectory": "src/plugins/showAllMessageButtons",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "showConnections",
+            "sourceDirectory": "src/plugins/showConnections",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "showHiddenChannels",
+            "sourceDirectory": "src/plugins/showHiddenChannels",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "showHiddenThings",
+            "sourceDirectory": "src/plugins/showHiddenThings",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "showMeYourName",
+            "sourceDirectory": "src/plugins/showMeYourName",
+            "phoenixPlugin": null,
+            "status": "upstream-port-not-vendored"
+        },
+        {
+            "id": "showTimeoutDuration",
+            "sourceDirectory": "src/plugins/showTimeoutDuration",
+            "phoenixPlugin": "show-timeout-duration",
+            "status": "ported-native"
+        },
+        {
+            "id": "silentMessageToggle",
+            "sourceDirectory": "src/plugins/silentMessageToggle",
+            "phoenixPlugin": "silent-message-toggle",
+            "status": "ported-native"
+        },
+        {
+            "id": "silentTyping",
+            "sourceDirectory": "src/plugins/silentTyping",
+            "phoenixPlugin": "silent-typing",
+            "status": "ported-native"
+        },
+        {
+            "id": "sortFriendRequests",
+            "sourceDirectory": "src/plugins/sortFriendRequests",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "spotifyControls",
+            "sourceDirectory": "src/plugins/spotifyControls",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "spotifyCrack",
+            "sourceDirectory": "src/plugins/spotifyCrack",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "spotifyShareCommands",
+            "sourceDirectory": "src/plugins/spotifyShareCommands",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "startupTimings",
+            "sourceDirectory": "src/plugins/startupTimings",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "stickerPaste",
+            "sourceDirectory": "src/plugins/stickerPaste",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "streamerModeOnStream",
+            "sourceDirectory": "src/plugins/streamerModeOnStream",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "superReactionTweaks",
+            "sourceDirectory": "src/plugins/superReactionTweaks",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "textReplace",
+            "sourceDirectory": "src/plugins/textReplace",
+            "phoenixPlugin": "text-replace",
+            "status": "ported-native"
+        },
+        {
+            "id": "themeAttributes",
+            "sourceDirectory": "src/plugins/themeAttributes",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "translate",
+            "sourceDirectory": "src/plugins/translate",
+            "phoenixPlugin": "translate",
+            "status": "ported-native"
+        },
+        {
+            "id": "typingIndicator",
+            "sourceDirectory": "src/plugins/typingIndicator",
+            "phoenixPlugin": "typing-indicator",
+            "status": "ported-native"
+        },
+        {
+            "id": "typingTweaks",
+            "sourceDirectory": "src/plugins/typingTweaks",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "unindent",
+            "sourceDirectory": "src/plugins/unindent",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "unlockedAvatarZoom",
+            "sourceDirectory": "src/plugins/unlockedAvatarZoom",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "unsuppressEmbeds",
+            "sourceDirectory": "src/plugins/unsuppressEmbeds",
+            "phoenixPlugin": "unsuppress-embeds",
+            "status": "ported-native"
+        },
+        {
+            "id": "userMessagesPronouns",
+            "sourceDirectory": "src/plugins/userMessagesPronouns",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "userVoiceShow",
+            "sourceDirectory": "src/plugins/userVoiceShow",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "usrbg",
+            "sourceDirectory": "src/plugins/usrbg",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "validReply",
+            "sourceDirectory": "src/plugins/validReply",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "validUser",
+            "sourceDirectory": "src/plugins/validUser",
+            "phoenixPlugin": "valid-user",
+            "status": "ported-native"
+        },
+        {
+            "id": "vcDoubleClick",
+            "sourceDirectory": "src/plugins/vcDoubleClick",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "vcNarrator",
+            "sourceDirectory": "src/plugins/vcNarrator",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "vencordToolbox",
+            "sourceDirectory": "src/plugins/vencordToolbox",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "viewIcons",
+            "sourceDirectory": "src/plugins/viewIcons",
+            "phoenixPlugin": "view-icons",
+            "status": "ported-native"
+        },
+        {
+            "id": "viewRaw",
+            "sourceDirectory": "src/plugins/viewRaw",
+            "phoenixPlugin": "view-raw",
+            "status": "ported-native"
+        },
+        {
+            "id": "voiceDownload",
+            "sourceDirectory": "src/plugins/voiceDownload",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "voiceMessages",
+            "sourceDirectory": "src/plugins/voiceMessages",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "volumeBooster",
+            "sourceDirectory": "src/plugins/volumeBooster",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "webContextMenus.web",
+            "sourceDirectory": "src/plugins/webContextMenus.web",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "webKeybinds.web",
+            "sourceDirectory": "src/plugins/webKeybinds.web",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "webPWA.browser",
+            "sourceDirectory": "src/plugins/webPWA.browser",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "webScreenShare.browser",
+            "sourceDirectory": "src/plugins/webScreenShare.browser",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "webScreenShareFixes.web",
+            "sourceDirectory": "src/plugins/webScreenShareFixes.web",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "whoReacted",
+            "sourceDirectory": "src/plugins/whoReacted",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        },
+        {
+            "id": "xsOverlay",
+            "sourceDirectory": "src/plugins/xsOverlay",
+            "phoenixPlugin": null,
+            "status": "not-ported"
+        }
+    ]
+}

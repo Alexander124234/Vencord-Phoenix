@@ -1,0 +1,44 @@
+[workspace]
+members = [
+    "always-expand-roles",
+    "anonymise-file-names",
+    "bigger-stream-preview",
+    "blur-nsfw",
+    "call-timer",
+    "clear-urls",
+    "dearrow",
+    "disable-call-idle",
+    "game-activity-toggle",
+    "gif-paste",
+    "member-count",
+    "message-latency",
+    "more-quick-reactions",
+    "new-guild-settings",
+    "no-blocked-messages",
+    "no-f1",
+    "no-pending-count",
+    "no-profile-themes",
+    "no-reply-mention",
+    "notification-volume",
+    "reverse-image-search",
+    "send-timestamps",
+    "server-list-indicators",
+    "show-timeout-duration",
+    "silent-message-toggle",
+    "silent-typing",
+    "text-replace",
+    "translate",
+    "typing-indicator",
+    "unsuppress-embeds",
+    "valid-user",
+    "view-icons",
+    "view-raw",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", rev = "845094a992bf85e1c770d7ac5abdb2f1b6c977e2", package = "sunbird-sdk" }

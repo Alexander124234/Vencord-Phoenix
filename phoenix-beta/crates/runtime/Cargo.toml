@@ -1,0 +1,13 @@
+[package]
+name = "vencord-phoenix-runtime"
+description = "Initial Rust and QuickJS runtime for the Vencord Phoenix rewrite"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+rquickjs.workspace = true
+
+[[bin]]
+name = "vencord-phoenix-beta"
+path = "src/main.rs"
