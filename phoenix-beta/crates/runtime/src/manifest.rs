@@ -25,9 +25,30 @@ impl PluginManifest {
         let mut description = None;
         let mut version = None;
         let mut author = None;
+        let mut in_block_comment = false;
 
         for line in source.lines() {
-            let line = line.trim();
+            let mut line = line.trim();
+
+            if in_block_comment {
+                let Some((_, rest)) = line.split_once("*/") else {
+                    continue;
+                };
+                in_block_comment = false;
+                line = rest.trim();
+            }
+
+            if line.is_empty() {
+                continue;
+            }
+
+            if line.starts_with("/*") {
+                let Some((_, rest)) = line.split_once("*/") else {
+                    in_block_comment = true;
+                    continue;
+                };
+                line = rest.trim();
+            }
 
             if line.is_empty() {
                 continue;
@@ -94,6 +115,16 @@ mod tests {
         );
         assert_eq!(manifest.version.as_deref(), Some("0.1.0"));
         assert_eq!(manifest.author.as_deref(), Some("Vencord Phoenix"));
+    }
+
+    #[test]
+    fn skips_a_leading_block_license_header() {
+        let manifest = PluginManifest::parse(
+            "/*\n * SPDX-License-Identifier: GPL-3.0-or-later\n */\n// @name After Header\nplugin();",
+        )
+        .unwrap();
+
+        assert_eq!(manifest.name, "After Header");
     }
 
     #[test]
