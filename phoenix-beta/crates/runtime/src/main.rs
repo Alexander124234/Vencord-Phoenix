@@ -1,10 +1,4 @@
-use std::{
-    env, fs,
-    error::Error,
-    path::PathBuf,
-    process::ExitCode,
-    sync::Arc,
-};
+use std::{env, error::Error, fs, path::PathBuf, process::ExitCode, sync::Arc};
 
 use vencord_phoenix_runtime::{ConsoleHost, Engine};
 

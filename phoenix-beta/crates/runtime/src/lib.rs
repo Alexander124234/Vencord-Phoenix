@@ -160,7 +160,10 @@ impl fmt::Display for EngineError {
             Self::QuickJs(error) => write!(formatter, "QuickJS: {error}"),
             Self::DuplicatePlugin(name) => write!(formatter, "plugin already loaded: {name}"),
             Self::MissingRegistration(name) => {
-                write!(formatter, "plugin source did not register the manifest name: {name}")
+                write!(
+                    formatter,
+                    "plugin source did not register the manifest name: {name}"
+                )
             }
             Self::PluginNotLoaded(name) => write!(formatter, "plugin is not loaded: {name}"),
             Self::SourceTooLarge { actual, maximum } => write!(
@@ -289,15 +292,13 @@ impl Engine {
 
         let result = self.context.with(|ctx| -> rquickjs::Result<bool> {
             let _: rquickjs::Value<'_> = ctx.eval(source)?;
-            let has_plugin: Function<'_> =
-                ctx.eval("(name) => VencordPhoenix.hasPlugin(name)")?;
+            let has_plugin: Function<'_> = ctx.eval("(name) => VencordPhoenix.hasPlugin(name)")?;
             has_plugin.call((plugin_name.clone(),))
         });
 
         match result {
             Ok(true) => {
-                self.plugins
-                    .insert(manifest.name.clone(), manifest.clone());
+                self.plugins.insert(manifest.name.clone(), manifest.clone());
                 Ok(manifest)
             }
             Ok(false) => Err(EngineError::MissingRegistration(manifest.name)),

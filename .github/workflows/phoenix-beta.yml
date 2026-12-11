@@ -24,6 +24,8 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: phoenix-beta -> phoenix-beta/target
       - name: Check formatting
         run: cargo fmt --manifest-path phoenix-beta/Cargo.toml --all -- --check
       - name: Run tests

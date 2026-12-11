@@ -98,18 +98,17 @@ mod tests {
 
     #[test]
     fn rejects_missing_name() {
-        let error = PluginManifest::parse("// @description No name\nconsole.log('test');")
-            .unwrap_err();
+        let error =
+            PluginManifest::parse("// @description No name\nconsole.log('test');").unwrap_err();
 
         assert!(error.to_string().contains("@name"));
     }
 
     #[test]
     fn stops_reading_metadata_at_code() {
-        let manifest = PluginManifest::parse(
-            "// @name Before Code\nconst value = 1;\n// @author Ignored",
-        )
-        .unwrap();
+        let manifest =
+            PluginManifest::parse("// @name Before Code\nconst value = 1;\n// @author Ignored")
+                .unwrap();
 
         assert_eq!(manifest.author, None);
     }
