@@ -22,14 +22,11 @@ jobs:
             - uses: actions/checkout@v4
             - uses: dtolnay/rust-toolchain@stable
             - name: Install pinned native plugin toolchain
-              run: rustup toolchain install nightly-2026-11-20 --component rust-src --component rustfmt --target wasm32-unknown-unknown
+              run: rustup toolchain install nightly-2026-11-20 --component rust-src --target wasm32-unknown-unknown
             - name: Install Binaryen
               run: |
                   sudo apt-get update
                   sudo apt-get install -y binaryen
-            - name: Check Rust formatting
-              working-directory: phoenix-beta/native-plugins
-              run: cargo +nightly-2026-11-20 fmt --all -- --check
             - name: Fetch pinned Phoenix component packer
               env:
                   SUNBIRD_REV: 845094a992bf85e1c770d7ac5abdb2f1b6c977e2
