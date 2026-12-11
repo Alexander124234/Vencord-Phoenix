@@ -1,58 +1,28 @@
-# Vencord Phoenix — Beta Runtime
+# Vencord Phoenix beta
 
-This directory is the first Rust runtime milestone for the Phoenix rewrite. It is deliberately isolated from the existing Electron/Webpack Vencord build so the current project remains usable while the Phoenix backend is developed.
+This directory contains two development tracks:
 
-## What this beta milestone does
+- `crates/runtime`: the initial isolated Rust/QuickJS plugin runtime prototype, with lifecycle tests and a CLI harness.
+- `native-plugins`: 33 Phoenix-native WebAssembly plugin packages corresponding to existing Vencord features. These are built against the Sunbird Phoenix plugin SDK at a pinned commit and are loadable by a compatible Sunbird host.
 
-- Embeds QuickJS from Rust.
-- Loads self-contained JavaScript plugin files.
-- Reads plugin metadata from leading `// @key value` lines.
-- Exposes a small `VencordPhoenix` registration API.
-- Starts and stops registered plugins.
-- Captures plugin logs through a Rust host trait.
-- Caps plugin source size, QuickJS heap, stack size, and execution time.
-- Includes a CLI harness and a sample plugin so the runtime can be tested before native Phoenix integration exists.
+## Important scope
 
-## Run the runtime smoke test
+The native plugin packages are not loaded by the standalone QuickJS prototype yet, and this repository does not yet include its own Phoenix process injector/loader. The packages can be built and tested in CI, then installed into a Sunbird-compatible Phoenix host. The full Vencord renderer bundle still cannot be loaded as-is: its React, Webpack, Flux, Electron, and browser-extension APIs need feature-by-feature native replacements.
 
-Install the stable Rust toolchain, then run this from the repository root:
+See [PORTING_STATUS.md](PORTING_STATUS.md) for the feature coverage and [native-plugins/README.md](native-plugins/README.md) for build/install instructions.
+
+## QuickJS prototype
 
 ```powershell
-cargo test --manifest-path phoenix-beta/Cargo.toml
+cargo fmt --manifest-path phoenix-beta/Cargo.toml --all -- --check
+cargo test --manifest-path phoenix-beta/Cargo.toml --workspace
 cargo run --manifest-path phoenix-beta/Cargo.toml -- phoenix-beta/plugins/hello-world.js
 ```
 
-The sample should print a registration message from the Rust host.
+## Native Phoenix plugin pack
 
-## Current limitations — do not mistake this for an in-client beta
-
-This milestone does **not** inject into Discord Phoenix, patch Phoenix functions, or change any Discord access controls. It is an executable runtime prototype and CI foundation only. The plugin API currently provides registration, lifecycle, and logging; gateway events, message interception, settings, storage, themes, and native UI are not wired up yet.
-
-The next milestone is a Phoenix host adapter that connects this runtime to supported native hooks. Sunbird is an architectural reference for that integration, not a source dependency. This branch does not copy Sunbird's implementation.
-
-## Plugin format for this milestone
-
-A plugin is a self-contained JavaScript file. Its metadata must be at the top of the file:
-
-```js
-// @name Example
-// @description A small Phoenix plugin
-// @version 0.1.0
-// @author You
-
-VencordPhoenix.registerPlugin({
-    name: "Example",
-    start(api) {
-        api.log.info("started");
-    },
-    stop(api) {
-        api.log.info("stopped");
-    }
-});
+```powershell
+rustup target add wasm32-wasip2
+cargo fmt --manifest-path phoenix-beta/native-plugins/Cargo.toml --all -- --check
+cargo build --manifest-path phoenix-beta/native-plugins/Cargo.toml --workspace --target wasm32-wasip2 --release
 ```
-
-The metadata name and registered plugin name must match. This is a temporary beta ABI, not a claim of compatibility with existing Vencord bundles. Existing Vencord plugins that depend on Electron, React internals, Webpack, or Discord's Flux implementation still need individual ports.
-
-## Security model for the prototype
-
-QuickJS receives no Node.js, filesystem, process, or network bindings. Plugin source is limited to 1 MiB; the JS heap is limited to 32 MiB; the stack is limited to 512 KiB; and each synchronous plugin evaluation is interrupted after 750 ms. This is an early sandbox boundary, not a substitute for a security review before distributing beta binaries.

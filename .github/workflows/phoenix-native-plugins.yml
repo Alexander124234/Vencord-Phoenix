@@ -1,0 +1,29 @@
+name: Phoenix native plugins
+
+on:
+    push:
+        branches: [beta/phoenix-rust-runtime]
+        paths:
+            - "phoenix-beta/native-plugins/**"
+            - ".github/workflows/phoenix-native-plugins.yml"
+    pull_request:
+        paths:
+            - "phoenix-beta/native-plugins/**"
+            - ".github/workflows/phoenix-native-plugins.yml"
+    workflow_dispatch:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  targets: wasm32-wasip2
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: phoenix-beta/native-plugins -> phoenix-beta/native-plugins/target
+            - name: Check formatting
+              run: cargo fmt --manifest-path phoenix-beta/native-plugins/Cargo.toml --all -- --check
+            - name: Build all Phoenix plugin components
+              run: cargo build --manifest-path phoenix-beta/native-plugins/Cargo.toml --workspace --target wasm32-wasip2 --release
